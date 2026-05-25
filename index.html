@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>今日，鬼童丸回应了你</title>
+  <style>
+    :root {
+      --bg-0: #10060c;
+      --bg-1: #230914;
+      --bg-2: #3a0d20;
+      --rose: #ff8db7;
+      --rose-soft: #ffd1df;
+      --wine: #7b1234;
+      --blood: #b92346;
+      --gold: #d9b071;
+      --cream: #fff0f5;
+      --muted: #b98a9a;
+      --glass: rgba(47, 10, 27, 0.74);
+      --line: rgba(255, 188, 211, 0.28);
+      --shadow: rgba(0, 0, 0, 0.48);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      min-height: 100%;
+      margin: 0;
+      font-family: "Noto Serif SC", "Songti SC", "SimSun", serif;
+      color: var(--cream);
+      background:
+        radial-gradient(circle at 50% 5%, rgba(255, 141, 183, 0.18), transparent 32%),
+        radial-gradient(circle at 15% 85%, rgba(185, 35, 70, 0.24), transparent 36%),
+        linear-gradient(160deg, var(--bg-0), var(--bg-1) 48%, #080306);
+      overflow-x: hidden;
+    }
+
+    body::before,
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    body::before {
+      background-image:
+        linear-gradient(115deg, transparent 0 47%, rgba(255, 209, 223, 0.05) 48% 50%, transparent 51% 100%),
+        radial-gradient(circle, rgba(255, 209, 223, 0.16) 0 1px, transparent 1.5px);
+      background-size: 72px 72px, 34px 34px;
+      opacity: 0.55;
+      mix-blend-mode: screen;
+    }
+
+    body::after {
+      box-shadow: inset 0 0 90px rgba(0, 0, 0, 0.72);
+    }
+
+    .page {
+      position: relative;
+      z-index: 1;
+      width: min(100%, 460px);
+      min-height: 100svh;
+      margin: 0 auto;
+      padding: max(18px, env(safe-area-inset-top)) 18px max(24px, env(safe-area-inset-bottom));
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 18px;
+    }
+
+    .top-card {
+      position: relative;
+      padding: 20px 16px 18px;
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      background:
+        linear-gradient(180deg, rgba(255, 209, 223, 0.08), rgba(255, 209, 223, 0.02)),
+        var(--glass);
+      box-shadow: 0 18px 45px var(--shadow), inset 0 0 0 1px rgba(255,255,255,0.03);
+      overflow: hidden;
+    }
+
+    .top-card::before {
+      content: "鎖";
+      position: absolute;
+      right: 18px;
+      top: 10px;
+      color: rgba(255, 209, 223, 0.08);
+      font-size: 74px;
+      font-weight: 700;
+      line-height: 1;
+      transform: rotate(-10deg);
+    }
+
+    .eyebrow {
+      position: relative;
+      margin: 0 0 8px;
+      color: var(--rose-soft);
+      font-size: 12px;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      opacity: 0.88;
+    }
+
+    h1 {
+      position: relative;
+      margin: 0;
+      font-size: clamp(27px, 8vw, 38px);
+      line-height: 1.08;
+      letter-spacing: 0.08em;
+      text-shadow: 0 2px 16px rgba(255, 141, 183, 0.36);
+    }
+
+    .subtitle {
+      position: relative;
+      margin: 12px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    .portrait {
+      position: relative;
+      height: 220px;
+      border-radius: 30px;
+      border: 1px solid rgba(255, 209, 223, 0.18);
+      background:
+        radial-gradient(circle at 50% 25%, rgba(255, 141, 183, 0.22), transparent 28%),
+        linear-gradient(180deg, rgba(20, 4, 12, 0.18), rgba(0,0,0,0.48)),
+        linear-gradient(135deg, #311020, #090306 70%);
+      box-shadow: 0 18px 50px var(--shadow);
+      overflow: hidden;
+    }
+
+    .portrait::before {
+      content: "";
+      position: absolute;
+      width: 138px;
+      height: 172px;
+      left: 50%;
+      bottom: 0;
+      transform: translateX(-50%);
+      border-radius: 70px 70px 16px 16px;
+      background:
+        radial-gradient(circle at 36% 28%, rgba(255, 209, 223, 0.9) 0 4px, transparent 5px),
+        radial-gradient(circle at 64% 28%, rgba(255, 209, 223, 0.9) 0 4px, transparent 5px),
+        linear-gradient(180deg, #1c0711 0 18%, #090306 19% 100%);
+      box-shadow: 0 0 38px rgba(255, 141, 183, 0.18);
+      opacity: 0.82;
+    }
+
+    .portrait::after {
+      content: "替换这里为立绘 / 剪影";
+      position: absolute;
+      left: 50%;
+      bottom: 18px;
+      transform: translateX(-50%);
+      padding: 6px 12px;
+      border: 1px solid rgba(255, 209, 223, 0.2);
+      border-radius: 999px;
+      color: rgba(255, 240, 245, 0.58);
+      background: rgba(0,0,0,0.25);
+      font-size: 12px;
+      white-space: nowrap;
+    }
+
+    .chain {
+      position: absolute;
+      top: -12px;
+      bottom: -12px;
+      width: 20px;
+      opacity: 0.34;
+      background-image: repeating-linear-gradient(
+        to bottom,
+        transparent 0 4px,
+        rgba(255, 209, 223, 0.56) 4px 8px,
+        transparent 8px 15px
+      );
+      filter: drop-shadow(0 0 8px rgba(255, 141, 183, 0.22));
+    }
+
+    .chain.left { left: 16px; transform: rotate(8deg); }
+    .chain.right { right: 16px; transform: rotate(-8deg); }
+
+    .dialogue-card {
+      position: relative;
+      padding: 18px 16px 16px;
+      min-height: 168px;
+      border-radius: 26px;
+      border: 1px solid var(--line);
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.015)),
+        rgba(22, 4, 13, 0.82);
+      box-shadow: 0 18px 48px var(--shadow);
+    }
+
+    .dialogue-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .speaker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--rose-soft);
+      font-size: 14px;
+      letter-spacing: 0.12em;
+    }
+
+    .speaker::before {
+      content: "✦";
+      color: var(--rose);
+      font-size: 13px;
+    }
+
+    .count {
+      color: var(--gold);
+      font-size: 12px;
+      letter-spacing: 0.08em;
+    }
+
+    .dialogue {
+      margin: 0;
+      min-height: 86px;
+      white-space: pre-line;
+      color: var(--cream);
+      font-size: 17px;
+      line-height: 1.92;
+      letter-spacing: 0.04em;
+    }
+
+    .hint {
+      margin: 12px 0 0;
+      color: rgba(255, 209, 223, 0.55);
+      font-size: 12px;
+      line-height: 1.6;
+    }
+
+    .controls {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    button {
+      width: 100%;
+      min-height: 54px;
+      border: 1px solid rgba(255, 209, 223, 0.34);
+      border-radius: 999px;
+      color: var(--cream);
+      background:
+        linear-gradient(135deg, rgba(255, 141, 183, 0.28), rgba(185, 35, 70, 0.34)),
+        rgba(48, 8, 27, 0.86);
+      box-shadow: 0 12px 28px rgba(0,0,0,0.34), inset 0 0 0 1px rgba(255,255,255,0.05);
+      font: inherit;
+      font-size: 15px;
+      letter-spacing: 0.1em;
+      cursor: pointer;
+      transition: transform 0.16s ease, filter 0.16s ease, opacity 0.16s ease;
+    }
+
+    button:active {
+      transform: translateY(1px) scale(0.99);
+    }
+
+    button:disabled {
+      opacity: 0.45;
+      cursor: default;
+      filter: grayscale(0.28);
+    }
+
+    .soft-button {
+      min-height: 46px;
+      color: var(--rose-soft);
+      background: rgba(255, 209, 223, 0.06);
+    }
+
+    .slots {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .slot {
+      padding: 10px 4px;
+      border: 1px solid rgba(255, 209, 223, 0.18);
+      border-radius: 18px;
+      background: rgba(255, 209, 223, 0.045);
+      text-align: center;
+      color: rgba(255, 240, 245, 0.72);
+      font-size: 12px;
+      line-height: 1.45;
+    }
+
+    .slot.done {
+      color: var(--gold);
+      border-color: rgba(217, 176, 113, 0.4);
+      background: rgba(217, 176, 113, 0.08);
+    }
+
+    .memory {
+      display: none;
+      padding: 14px;
+      border-radius: 22px;
+      border: 1px solid rgba(255, 209, 223, 0.18);
+      background: rgba(0,0,0,0.22);
+      color: rgba(255, 240, 245, 0.8);
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    .memory.open {
+      display: block;
+    }
+
+    .memory-title {
+      margin: 0 0 10px;
+      color: var(--rose-soft);
+      letter-spacing: 0.1em;
+    }
+
+    .memory-item {
+      padding: 10px 0;
+      border-top: 1px solid rgba(255, 209, 223, 0.12);
+      white-space: pre-line;
+    }
+
+    .footer-note {
+      color: rgba(255, 209, 223, 0.45);
+      text-align: center;
+      font-size: 11px;
+      line-height: 1.5;
+    }
+
+    .shake {
+      animation: chainShake 520ms ease;
+    }
+
+    @keyframes chainShake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-3px); }
+      45% { transform: translateX(3px); }
+      70% { transform: translateX(-2px); }
+    }
+
+    @media (min-width: 700px) {
+      .page {
+        padding-top: 36px;
+        padding-bottom: 36px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <section class="top-card">
+      <p class="eyebrow">Daily dialogue</p>
+      <h1>今日，鬼童丸回应了你</h1>
+      <p class="subtitle">每日三次。被回应后，今日的锁链会记住这句话。</p>
+    </section>
+
+    <section class="portrait" id="portrait" aria-label="角色视觉区">
+      <span class="chain left"></span>
+      <span class="chain right"></span>
+    </section>
+
+    <section class="dialogue-card">
+      <div class="dialogue-head">
+        <div class="speaker">鬼童丸</div>
+        <div class="count" id="countText">今日 0 / 3</div>
+      </div>
+      <p class="dialogue" id="dialogueText">把手伸过来。\n今日的锁链，还空着。</p>
+      <p class="hint" id="hintText">点下方按钮，触发今日对话。</p>
+    </section>
+
+    <section class="controls">
+      <button id="talkButton">呼唤鬼童丸</button>
+      <div class="slots" id="slots"></div>
+      <button class="soft-button" id="memoryButton">查看最近的回应</button>
+      <div class="memory" id="memoryBox"></div>
+    </section>
+
+    <p class="footer-note">手机端适配完成。后续可以替换背景、立绘和全部台词。</p>
+  </main>
+
+  <script>
+    const MAX_DAILY_TALKS = 3;
+    const STORAGE_KEY = "kidomaru_daily_dialogue_v1";
+
+    const dialogues = [
+      "……来了？\n我还以为你今天会学乖一点，离我远些。",
+      "别乱看。\n我在这里，你还想找谁？",
+      "又把自己弄成这副样子。\n真麻烦。\n过来，让我看看。",
+      "逃？\n可以。\n我喜欢看你以为自己逃得掉的样子。",
+      "今天倒是安静。\n怎么，被我吓到了？",
+      "靠近一点。\n我想确认，你是不是还记得我的声音。",
+      "你叫我的时候，声音比平时软。\n自己发现了吗？",
+      "别装乖。\n你眼里那点小心思，我看得很清楚。",
+      "困了就睡。\n我允许你暂时把后背交给我。",
+      "今日第三次了。\n再贪心，我就该收点代价了。",
+      "我对无趣的猎物向来没耐心。\n你最好继续有趣下去。",
+      "手这么冷。\n是怕我，还是等我等太久了？",
+      "别低头。\n我喜欢你看见我时，来不及躲开的眼神。",
+      "嗯？\n今天也想被我记住？\n胆子越来越大了。",
+      "你可以撒谎。\n不过在我面前，谎话也会留下味道。",
+      "别把我的纵容当成安全。\n那只是我今天心情不错。",
+      "过来。\n我数到三。\n一。",
+      "你今天身上有外面的气味。\n……啧。\n谁靠近过你？",
+      "笑什么。\n被锁链缠住，是很值得高兴的事吗？",
+      "别怕。\n我现在还舍不得弄坏你。"
+    ];
+
+    const fallbackState = {
+      date: "",
+      talks: [],
+      history: []
+    };
+
+    function todayKey() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, "0");
+      const d = String(now.getDate()).padStart(2, "0");
+      return `${y}-${m}-${d}`;
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return { ...fallbackState, date: todayKey() };
+        const parsed = JSON.parse(raw);
+        const today = todayKey();
+        if (parsed.date !== today) {
+          return {
+            date: today,
+            talks: [],
+            history: Array.isArray(parsed.history) ? parsed.history.slice(0, 12) : []
+          };
+        }
+        return {
+          date: parsed.date || today,
+          talks: Array.isArray(parsed.talks) ? parsed.talks : [],
+          history: Array.isArray(parsed.history) ? parsed.history : []
+        };
+      } catch (error) {
+        return { ...fallbackState, date: todayKey() };
+      }
+    }
+
+    function saveState(state) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function pickDialogue(usedIndexes) {
+      const available = dialogues
+        .map((text, index) => ({ text, index }))
+        .filter(item => !usedIndexes.includes(item.index));
+      const pool = available.length ? available : dialogues.map((text, index) => ({ text, index }));
+      return pool[Math.floor(Math.random() * pool.length)];
+    }
+
+    const state = loadState();
+    const dialogueText = document.getElementById("dialogueText");
+    const hintText = document.getElementById("hintText");
+    const countText = document.getElementById("countText");
+    const talkButton = document.getElementById("talkButton");
+    const slots = document.getElementById("slots");
+    const portrait = document.getElementById("portrait");
+    const memoryButton = document.getElementById("memoryButton");
+    const memoryBox = document.getElementById("memoryBox");
+
+    function typeText(text) {
+      dialogueText.textContent = "";
+      let index = 0;
+      const timer = setInterval(() => {
+        dialogueText.textContent += text[index];
+        index += 1;
+        if (index >= text.length) clearInterval(timer);
+      }, 34);
+    }
+
+    function render() {
+      const count = state.talks.length;
+      countText.textContent = `今日 ${count} / ${MAX_DAILY_TALKS}`;
+      slots.innerHTML = "";
+      for (let i = 0; i < MAX_DAILY_TALKS; i += 1) {
+        const slot = document.createElement("div");
+        slot.className = "slot" + (i < count ? " done" : "");
+        slot.innerHTML = i < count ? `第 ${i + 1} 次<br>已回应` : `第 ${i + 1} 次<br>未触发`;
+        slots.appendChild(slot);
+      }
+
+      if (count > 0) {
+        dialogueText.textContent = state.talks[count - 1].text;
+        hintText.textContent = count >= MAX_DAILY_TALKS ? "今日三次回应已用完。明天再来。" : "今日还可以继续呼唤。";
+      }
+
+      if (count >= MAX_DAILY_TALKS) {
+        talkButton.disabled = true;
+        talkButton.textContent = "今日已被锁链记满";
+      } else {
+        talkButton.disabled = false;
+        talkButton.textContent = count === 0 ? "呼唤鬼童丸" : "再次呼唤";
+      }
+    }
+
+    function talk() {
+      if (state.talks.length >= MAX_DAILY_TALKS) return;
+
+      const usedIndexes = state.talks.map(item => item.index);
+      const chosen = pickDialogue(usedIndexes);
+      const record = {
+        date: state.date,
+        time: new Date().toLocaleTimeString("zh-CN", { hour: "2-digit", minute: "2-digit" }),
+        text: chosen.text,
+        index: chosen.index
+      };
+
+      state.talks.push(record);
+      state.history.unshift(record);
+      state.history = state.history.slice(0, 12);
+      saveState(state);
+
+      portrait.classList.remove("shake");
+      void portrait.offsetWidth;
+      portrait.classList.add("shake");
+      typeText(chosen.text);
+      render();
+    }
+
+    function renderMemory() {
+      if (!state.history.length) {
+        memoryBox.innerHTML = `<p class="memory-title">最近的回应</p><div class="memory-item">还没有记录。</div>`;
+        return;
+      }
+      const html = state.history.map(item => {
+        return `<div class="memory-item"><strong>${item.date} ${item.time}</strong><br>${item.text}</div>`;
+      }).join("");
+      memoryBox.innerHTML = `<p class="memory-title">最近的回应</p>${html}`;
+    }
+
+    talkButton.addEventListener("click", talk);
+    memoryButton.addEventListener("click", () => {
+      renderMemory();
+      memoryBox.classList.toggle("open");
+    });
+
+    render();
+  </script>
+</body>
+</html>
